@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: hisab-bondhu
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SQL_HOST
+        fromDatabase:
+          name: hisab-bondhu-db
+          property: host
+      - key: SQL_DB_NAME
+        fromDatabase:
+          name: hisab-bondhu-db
+          property: database
+      - key: SQL_USER
+        fromDatabase:
+          name: hisab-bondhu-db
+          property: user
+      - key: SQL_PASSWORD
+        fromDatabase:
+          name: hisab-bondhu-db
+          property: password
+      - key: SQL_ADMIN_USER
+        fromDatabase:
+          name: hisab-bondhu-db
+          property: user
+      - key: SQL_ADMIN_PASSWORD
+        fromDatabase:
+          name: hisab-bondhu-db
+          property: password
+
+databases:
+  - name: hisab-bondhu-db
+    databaseName: hisab_bondhu
+    user: hisab_bondhu
+    plan: free
+    region: singapore
+    ipAllowList: []
