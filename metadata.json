@@ -1,0 +1,6 @@
+{
+  "name": "Hisab Bondhu (হিসাব বন্ধু)",
+  "description": "Full-stack bilingual personal & small-business accounting, business management, and social networking platform with granular owner admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
